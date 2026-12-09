@@ -1,0 +1,17 @@
+{
+  "scene" : [
+    "               ",
+    "               ",
+    "               ",
+    "          xx   ",
+    "          xx   ",
+    "      xx  xx   ",
+    "> x  xx   xxx  "
+  ],
+  "configurations" : {
+    "default" : {
+      "initial_beepers_count" : 1000,
+      "actions_limit": 1000
+    }
+  }
+}
