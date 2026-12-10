@@ -1,4 +1,49 @@
 package com.shpp.p2p.cs.irybak.Assignment2;
 
-public class Assignment2Part1 {
+import com.shpp.cs.a.console.TextProgram;
+
+/** <b><i>Мета:</i></b> написати консольну програму, яка буде приймати на вхід 3 числа типу double (a,b,c),
+ * і видавати корені квадратного рівняння.<br>
+ Про всяк випадок — ось воно: a*(x^2) + b*x + c = 0<br>
+ До речі, отримати квадратний корінь числа можна так:double <u>y = Math.sqrt(x)</u><br>
+ Відповідно, вид програми буде щось на кшталт:<br><br>
+ Please enter a: 1<br>
+ Please enter b: 2<br>
+ Please enter c: 1<br>
+ There is one root: -1.0<br><br>
+ Please enter a: 1<br>
+ Please enter b: -3<br>
+ Please enter c: -4<br>
+ There are two roots: 4.0 and -1.0<br><br>
+ Please enter a: 2<br>
+ Please enter b: 4<br>
+ Please enter c: 6<br>
+ There are no real roots
+ */
+public class Assignment2Part1 extends TextProgram {
+    public void run() {
+        double a, b, c, x1, x2, d;
+        String exit;
+
+       do {
+           println("This program can to find root of a*(x^2) + b*x + c = 0");
+           a = readDouble("Enter coefficient 'a'");
+           b = readDouble("Enter coefficient 'b'");
+           c = readDouble("Enter coefficient 'c'");
+           d = (b * b - 4 * a * c);
+           println("D = " + d);
+
+           if (d < 0) {
+               println("There are no real roots");
+           } else if (d > 0) {
+               x1 = ((-b) + Math.sqrt(d)) / (2 * a);
+               x2 = ((-b) - Math.sqrt(d)) / (2 * a);
+               println("There are two real roots: " + Math.ceil(x1) + "; " + Math.ceil(x2) + ".");
+
+           } else {
+               println("There is one root: " + Math.ceil((-b) / (2 * a)) + ".");
+           }
+           exit = readLine("Continue?");
+       } while (exit.isEmpty());
+    }
 }
