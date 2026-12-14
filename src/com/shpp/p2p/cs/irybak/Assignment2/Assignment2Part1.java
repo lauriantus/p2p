@@ -22,14 +22,11 @@ import com.shpp.cs.a.console.TextProgram;
  */
 public class Assignment2Part1 extends TextProgram {
     public void run() {
-        double a, b, c, x1, x2, d;
-        String exit;
+        double []roots;
 
        do {
            println("This program can to find root of a*(x^2) + b*x + c = 0");
-           a = readDouble("Enter coefficient 'a'");
-           b = readDouble("Enter coefficient 'b'");
-           c = readDouble("Enter coefficient 'c'");
+           double [] coefficients = input();
            d = (b * b - 4 * a * c);
            println("D = " + d);
 
@@ -44,6 +41,14 @@ public class Assignment2Part1 extends TextProgram {
                println("There is one root: " + Math.ceil((-b) / (2 * a)) + ".");
            }
            exit = readLine("Continue?");
-       } while (exit.isEmpty());
+       } while (exit.isEmpty());*/
+    }
+
+    private double [] input() {
+        double a, b, c;
+        a = readDouble("1st coefficient:");
+        b = readDouble("2st coefficient:");
+        c = readDouble("3st coefficient:");
+        return new double[]{a, b, c};
     }
 }
