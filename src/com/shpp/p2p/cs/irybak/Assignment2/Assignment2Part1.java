@@ -31,9 +31,9 @@ public class Assignment2Part1 extends TextProgram {
 
     private double[] input() {
         double a, b, c;
-        a = readDouble("1st coefficient:");
-        b = readDouble("2st coefficient:");
-        c = readDouble("3st coefficient:");
+        a = readDouble("1st coefficient: ");
+        b = readDouble("2st coefficient: ");
+        c = readDouble("3st coefficient: ");
         return new double[]{a, b, c};
     }
 
@@ -62,6 +62,15 @@ public class Assignment2Part1 extends TextProgram {
         double a = coefficients [0];
         double b = coefficients [1];
         double c = coefficients [2];
-        System.out.printf(".2fx + .2fx + .2fx", a + "x² + " + b + " + " + c + " = 0" );
+
+        System.out.printf("%.2fx²", a);
+        if (b >= 0) {
+            print(" + ");
+        }
+        System.out.printf("%.2fx", b);
+        if (c >= 0) {
+            print(" + ");
+        }
+        System.out.printf("%.2f = 0\n", c );
     }
 }
