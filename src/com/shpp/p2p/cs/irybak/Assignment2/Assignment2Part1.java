@@ -2,8 +2,6 @@ package com.shpp.p2p.cs.irybak.Assignment2;
 
 import com.shpp.cs.a.console.TextProgram;
 
-import static jdk.internal.foreign.abi.riscv64.RISCV64Architecture.Regs.x1;
-
 /**
  * <b><i>Мета:</i></b> написати консольну програму, яка буде приймати на вхід 3 числа типу double (a,b,c),
  * і видавати корені квадратного рівняння.<br>
@@ -25,15 +23,10 @@ import static jdk.internal.foreign.abi.riscv64.RISCV64Architecture.Regs.x1;
  */
 public class Assignment2Part1 extends TextProgram {
     public void run() {
-
-        do {
-            println("This program can to find root of a*(x^2) + b*x + c = 0");
+            println("This program can to find root of (ax² + bx + c = 0)");
             double[] coefficients = input();
             outputEquation(coefficients);
             double[] roots = roots(coefficients);
-
-
-        } while (true);
     }
 
     private double[] input() {
@@ -48,7 +41,9 @@ public class Assignment2Part1 extends TextProgram {
         double a = coef[0];
         double b = coef[1];
         double c = coef[2];
+
         double d = b * b - 2 * a * c;
+
         if (d > 0) {
             double root1 = (-b + Math.sqrt(d)) / (2 * a);
             double root2 = (-b - Math.sqrt(d)) / (2 * a);
@@ -57,6 +52,7 @@ public class Assignment2Part1 extends TextProgram {
         } else if (d == 0) {
             double root = (- b)/(2 * a);
             return new double[]{1, root};
+
         } else {
             return new double[]{0};
         }
@@ -64,6 +60,8 @@ public class Assignment2Part1 extends TextProgram {
 
     private void outputEquation(double [] coefficients) {
         double a = coefficients [0];
-        System.out.printf()
+        double b = coefficients [1];
+        double c = coefficients [2];
+        System.out.printf(".2fx + .2fx + .2fx", a + "x² + " + b + " + " + c + " = 0" );
     }
 }
