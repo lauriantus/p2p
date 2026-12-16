@@ -2,6 +2,8 @@ package com.shpp.p2p.cs.irybak.Assignment2;
 
 import com.shpp.cs.a.console.TextProgram;
 
+import java.util.Objects;
+
 /**
  * <b><i>Мета:</i></b> написати консольну програму, яка буде приймати на вхід 3 числа типу double (a,b,c),
  * і видавати корені квадратного рівняння.<br>
@@ -23,11 +25,14 @@ import com.shpp.cs.a.console.TextProgram;
  */
 public class Assignment2Part1 extends TextProgram {
     public void run() {
+        String continue_program = "";
+        do  {
             println("This program can to find root of (ax² + bx + c = 0)"); // description
             double[] coefficients = input();        // ask coefficients a, b, c
             outputEquation(coefficients);           // prints equation with coefficients
             double[] roots = roots(coefficients);   // find the roots in this equation
             outputResult(roots);                    // prints the result of mathematical operations
+        } while (Objects.equals(readLine("Again?"), continue_program));
     }
 
     private double[] input() {
@@ -86,7 +91,7 @@ public class Assignment2Part1 extends TextProgram {
         } else if (roots[0] == 1) {     // if number of roots 1
             System.out.printf("There is one root: %.1f", roots[1]);
         } else {                        // if number of roots 2
-            System.out.printf("There are two roots: %.1f and %.1f.",roots[1], roots[2]);
+            System.out.printf("There are two roots: %.1f and %.1f.\n",roots[1], roots[2]);
         }
     }
 }
